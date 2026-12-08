@@ -1,14 +1,8 @@
-<div align="center">
-  <img src="logo-polygon.svg" width="220" />
-</div>
+<p align="center">
+  <img src="assets/banner.svg" alt="Enterprise RAG System built for Polygon Technology. Answers questions from company documents with citations, and checks every claim against its sources." width="100%">
+</p>
 
-<div align="center">
-  <h1>Dual-Pattern Enterprise RAG</h1>
-</div>
-
-<div align="center">
-  <img src="rag-polygon.png" alt="RAG System Banner" width="100%">
-</div>
+<p align="center"><b>Built by <a href="https://www.linkedin.com/in/zaidsuhail">Zaid Suhail</a></b>, Applied AI Engineer, London</p>
 
 <div align="center">
   <em>Retriever-Generator Blame Attribution System for Executive Decision Support</em>
@@ -32,12 +26,12 @@
 > Connects to Google Drive, performs hybrid retrieval, generates grounded answers with inline citations, and **attributes every failure to the exact component**, retriever or generator with a structured explainability layer.
 
 <div align="center">
-  <strong>🎯 Built for board-level executives. Achieves sub-2s latency, 92% faithfulness, and zero data egress.</strong>
+  <strong>Built for board-level executives. Achieves sub-2s latency, 92% faithfulness, and zero data egress.</strong>
 </div>
 
 ---
 
-## 📌 Why This System is Different
+## Why This System is Different
 
 | Problem | Our Solution |
 |---------|--------------|
@@ -46,11 +40,11 @@
 | Institutional memory needs deep semantics | **Pattern B**: sector tags + vector search |
 | Hallucinations with no explanation | **Blame Attribution** tells you if retriever or generator failed |
 | Document metadata ignored | **Rich Metadata** (author, recency, folder path, sector tags) |
-| Data privacy concerns | **Local LLM (Mistral 7B - under development)** → zero data leaves infrastructure |
+| Data privacy concerns | **Local LLM (Mistral 7B - under development)** zero data leaves infrastructure |
 
 ---
 
-## 🏗️ Architecture at a Glance
+## Architecture at a Glance
 
 
 
@@ -60,13 +54,13 @@ Google Drive (G Suite)
         │
         ▼
 ┌─────────────────────┐
-│   Ingestion Plane   │  Drive connector → parsers → chunker → embedder → Qdrant
+│   Ingestion Plane   │  Drive connector parsers chunker embedder Qdrant
 └─────────────────────┘
         │
         ▼
 ┌─────────────────────┐
-│    Query Plane      │  Classifier → Hybrid Retrieval → Re-ranker → Generator
-│                     │  → Hallucination Detector → Blame Attributor → Explainability
+│    Query Plane      │  Classifier Hybrid Retrieval Re-ranker Generator
+│                     │  Hallucination Detector Blame Attributor Explainability
 └─────────────────────┘
         │
         ▼
@@ -75,7 +69,7 @@ Google Drive (G Suite)
 └─────────────────────┘
         │
         ▼
-Cloudflare Access Gateway → React Frontend (private, no public URL)
+Cloudflare Access Gateway React Frontend (private, no public URL)
 ```
 
 ## Query Pipeline
@@ -85,7 +79,7 @@ User Query
     │
     ▼ ① Query Classifier (Pattern A: activity monitoring / Pattern B: institutional memory)
     │
-    ▼ ② Hybrid Retriever (Qdrant dense + BM25 sparse → Reciprocal Rank Fusion)
+    ▼ ② Hybrid Retriever (Qdrant dense + BM25 sparse Reciprocal Rank Fusion)
     │
     ▼ ③ Re-ranker + ACL Filter (cross-encoder + role permission check)
     │
@@ -95,7 +89,7 @@ User Query
     │
     ▼ ⑥ Blame Attributor (Retriever vs Generator fault classification)
     │
-    ▼ ⑦ Explainability Layer → Structured JSON Response → UI
+    ▼ ⑦ Explainability Layer Structured JSON Response UI
 ```
 
 ---
@@ -146,10 +140,10 @@ enterprise-rag/
 │   │   ├── sync_manager.py     # Incremental sync via Changes API
 │   │   ├── parsers/
 │   │   │   ├── base.py         # Abstract parser interface
-│   │   │   ├── gdocs.py        # Google Docs → plain text
-│   │   │   ├── pdf.py          # PDF → text (pdfplumber)
-│   │   │   ├── sheets.py       # Google Sheets → row text
-│   │   │   └── slides.py       # Google Slides → slide text
+│   │   │   ├── gdocs.py        # Google Docs plain text
+│   │   │   ├── pdf.py          # PDF text (pdfplumber)
+│   │   │   ├── sheets.py       # Google Sheets row text
+│   │   │   └── slides.py       # Google Slides slide text
 │   │   ├── chunker.py          # Type-aware chunking + metadata tagging
 │   │   └── embedder.py         # Embedding model wrapper
 │   │
@@ -162,7 +156,7 @@ enterprise-rag/
 │   │
 │   ├── pipeline/
 │   │   ├── generator.py        # Ollama / OpenAI generator wrapper
-│   │   ├── claim_splitter.py   # spaCy sentence → atomic claims
+│   │   ├── claim_splitter.py   # spaCy sentence atomic claims
 │   │   ├── nli_verifier.py     # DeBERTa NLI claim verification
 │   │   └── orchestrator.py     # End-to-end pipeline coordination
 │   │
@@ -324,7 +318,7 @@ See `.env.example` for the full list. Key variables:
 | 7 | Cloudflare Access config, production Docker, CI/CD |
 | 8 | Evaluation, ablations, monitoring |
 
-## 👥 Team
+## Team
 
 <div align="center">
   <table>
